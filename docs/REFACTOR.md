@@ -1,7 +1,7 @@
 # Refactor record: clust
 
 `clust` has no pre-refactor state of its own: the repository was created on 2026-12-21
-(`8043227`) to hold `EM_clust`, which until then sat in the frozen `sbg` tree with an Intel
+to hold `EM_clust`, which until then sat in the frozen `sbg` tree with an Intel
 makefile only (`icpx -O3 -inline-level=2`, `-static`) and a copy of the `cmdl` command-line
 parser as its single dependency. There is no original standalone release of the program to
 compare against, and no other chaconlab repository references it. It is now a single-source CMake
@@ -13,9 +13,9 @@ project whose only library dependency is `chacon::cli` from
 
 | | |
 |---|---|
-| Original state | `8043227` (2026-12-21, first commit of this repository; the code came from `EM_clust` in the frozen `sbg` tree, not from a commit of its own) |
+| Original state | the first commit of this repository (2026-12-21); the code came from `EM_clust` in the frozen `sbg` tree, not from a commit of its own |
 | Build before | an Intel makefile only, in the `sbg` tree: `icpx -O3 -inline-level=2`, linked `-static`, against the `sbg` copy of `cmdl` |
-| Version now | `main` `59494ac` |
+| Version now | `main`. On 2027-01-01 the history was squashed into a single commit, so the commits this record describes are no longer in git; they are identified below by date and content. |
 | chaconlib pin | `b50a8ba` (`CLUST_CHACONLIB_TAG`) |
 
 ## What moved out
@@ -25,7 +25,7 @@ that it was created with.
 
 | What | Where | Why |
 |---|---|---|
-| the `cmdl` parser it depended on | chaconlib, then upstream TCLAP 1.2.5 fetched by chaconlib (`chacon::cli`) | one command-line parser for the whole family (`fb7ceef`) |
+| the `cmdl` parser it depended on | chaconlib, then upstream TCLAP 1.2.5 fetched by chaconlib (`chacon::cli`) | one command-line parser for the whole family (2026-12-29) |
 
 ## Build system
 
@@ -48,27 +48,27 @@ One short `CMakeLists.txt` (CMake 3.16 minimum), out-of-source, one target.
 
 ## Code changes
 
-| Kind | Commits |
+| Kind | Date |
 |---|---|
-| Repository created from the `sbg` source, `cmdl` replaced by chaconlib's parser, GCC flavor added | `8043227` |
-| Shipped GCC binary added (force-added; `.gitignore` excludes `bin/`) | `6e6c2c3` |
-| Rude and obscene wording removed from names and comments (taken through the chaconlib pin) | `5464834` |
-| Commented-out code removed (token-identical once comments are stripped) | `e0a2175` |
-| `main()` split into option parsing, clustering and output; the clustering loop, written twice for the threshold and fixed-count modes, became `assign_clusters()` | `96afe2a` |
-| Command-line parser unified on `chacon::cli` (upstream TCLAP 1.2.5) | `fb7ceef` |
-| Shipped binary rebuilt from the current sources | `721bfc5` |
+| Repository created from the `sbg` source, `cmdl` replaced by chaconlib's parser, GCC flavor added | 2026-12-21 |
+| Shipped GCC binary added (force-added; `.gitignore` excludes `bin/`) | 2026-12-23 |
+| Rude and obscene wording removed from names and comments (taken through the chaconlib pin) | 2026-12-28 |
+| Commented-out code removed (token-identical once comments are stripped) | 2026-12-29 |
+| `main()` split into option parsing, clustering and output; the clustering loop, written twice for the threshold and fixed-count modes, became `assign_clusters()` | 2026-12-29 |
+| Command-line parser unified on `chacon::cli` (upstream TCLAP 1.2.5) | 2026-12-29 |
+| Shipped binary rebuilt from the current sources | 2026-12-30 |
 
 ## Behaviour changes
 
-Nothing in this repository's own history can change an output. `tests/expected.sha256` has one
-commit, `8043227`: the six hashes have never been regenerated, and the two refactors that
-touched code (`96afe2a`, `fb7ceef`) each record the golden check passing unchanged.
+Nothing in this repository's own history can change an output. `tests/expected.sha256` was
+written when the repository was created: the six hashes have never been regenerated, and the two
+refactors that touched code (the `main()` split and the move to `chacon::cli`) each recorded the
+golden check passing unchanged.
 
-The chaconlib pins taken since (`3885040`, `1fcbdd6`, `8c0b40a`, `fca1a4c`, `fd53972`, `59494ac`)
-are for uniformity with the rest of the family. `clust` links `chacon::cli` only, so the library
+The six chaconlib pin updates taken on 2026-12-30 are for uniformity with the rest of the family. `clust` links `chacon::cli` only, so the library
 fixes they carry (the `libpdb` heap overflow with long paths, the path length limits, the
-`libnma` and `libpdb` corrections) do not reach this binary. The pin commit itself records
-"Output does not change", and `bin/clust_gcc` has not been rebuilt since `721bfc5`.
+`libnma` and `libpdb` corrections) do not reach this binary. Each pin update recorded
+"Output does not change", and `bin/clust_gcc` has not been rebuilt since the rebuild of 2026-12-30.
 
 ## Bugs left in place
 
@@ -81,7 +81,8 @@ output. Nothing has been left broken and described as intended.
 There is no `VERIFICATION.md` in this repository, and no original standalone program to check
 against. The record instead is the golden test itself: `tests/expected.sha256` holds the hashes
 produced by a build of the original `sbg` source with the `sbg` copy of `cmdl`, and the chaconlib
-build matches them (`8043227`, repeated by `6e6c2c3`, `721bfc5` and `96afe2a`).
+build matches them (checked when the repository was created, and again when the binary was added,
+when `main()` was split and when the binary was rebuilt).
 
 `tests/check.sh` generates the inputs with `tests/make_matrix.py` (12 points in three groups on a
 plane), runs the program twice, with `-r 1.0` and with `-n 3`, and compares 6 files: the matrix,
