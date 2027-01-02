@@ -56,7 +56,7 @@ command-line parser (`chacon::cli`) and nothing else: `clust` links no other lib
 | `CLUST_INTEL` | `OFF` | build with icpx using the flags of the old Intel makefile (`-O3 -inline-level=2`, linked `-static`); the executable is `clust` instead of `clust_gcc` |
 | `CLUST_USE_ENV_FLAGS` | `OFF` | honour `CXXFLAGS`, `CFLAGS`, `CPPFLAGS` and `LDFLAGS` from the environment; off by default, and cleared before `project()`, so an active conda environment cannot silently change the build |
 | `CLUST_BIN_DIR` | `<repo>/bin` | directory receiving the executable; the default is the tracked `bin/` |
-| `CLUST_CHACONLIB_TAG` | `ef65f4c` | chaconlib commit fetched by `FetchContent` |
+| `CLUST_CHACONLIB_TAG` | `6ab147a` | chaconlib commit fetched by `FetchContent` |
 
 ## Other flavors
 

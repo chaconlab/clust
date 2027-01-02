@@ -16,7 +16,7 @@ project whose only library dependency is `chacon::cli` from
 | Original state | the first commit of this repository (2026-12-21); the code came from `EM_clust` in the frozen `sbg` tree, not from a commit of its own |
 | Build before | an Intel makefile only, in the `sbg` tree: `icpx -O3 -inline-level=2`, linked `-static`, against the `sbg` copy of `cmdl` |
 | Version now | `main`. On 2027-01-01 the history was squashed into a single commit, so the commits this record describes are no longer in git; they are identified below by date and content. |
-| chaconlib pin | `ef65f4c` (`CLUST_CHACONLIB_TAG`) |
+| chaconlib pin | `6ab147a` (`CLUST_CHACONLIB_TAG`) |
 
 ## What moved out
 
