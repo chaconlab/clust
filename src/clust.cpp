@@ -48,7 +48,7 @@ typedef struct
 static void parse_options(int argc, char *argv[], options &opt)
 {
 	std::string temp;
-	chacon::CmdLine cmd(argv[0],"   ", "1.02" );
+	chacon::CmdLine cmd("clust", "EM_clust: clustering of models from a similarity matrix", "1.02" );
 
 	// COMMAND-LINE PARSER:
 	try {
