@@ -45,6 +45,8 @@ typedef struct
 	float rmsd_thr;
 } options;
 
+// Command line of clust: similarity matrix, output file, score file and columns, and either an RMSD
+// threshold or a number of clusters (not both).
 static void parse_options(int argc, char *argv[], options &opt)
 {
 	std::string temp;
@@ -136,6 +138,7 @@ static void assign_clusters(const float *sim, myhash *data, myhash **pdata, int 
 	}
 }
 
+// Number of cluster representatives (entries with n >= 0).
 static int count_clusters(myhash **pdata, int size)
 {
 	int count = 0;
@@ -225,6 +228,9 @@ static int write_clusters(const char *output, const myhash *data, myhash **pdata
 	return icluster;
 }
 
+// clust: reads the similarity (RMSD) matrix and the scores, sorts the models by score, clusters
+// them with the RMSD threshold (or bisects it to reach the requested number of clusters) and writes
+// the clusters.
 int main(int argc, char *argv[])
 {
 	options opt;
