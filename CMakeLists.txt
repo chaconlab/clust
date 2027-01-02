@@ -52,7 +52,7 @@ set(CLUST_BIN_DIR "${CMAKE_SOURCE_DIR}/bin" CACHE PATH "Directory receiving the 
 
 #   local checkout instead of the download:
 #   cmake -B build -DFETCHCONTENT_SOURCE_DIR_CHACONLIB=/path/to/chaconlib
-set(CLUST_CHACONLIB_TAG "f76789babb80cedcb79480589a6917ffc9981b23" CACHE STRING "chaconlib commit or tag to build against")
+set(CLUST_CHACONLIB_TAG "470b5337182ff5ea887b586fd7ef8a3565341810" CACHE STRING "chaconlib commit or tag to build against")
 include(FetchContent)
 FetchContent_Declare(chaconlib
   GIT_REPOSITORY https://github.com/chaconlab/chaconlib.git
