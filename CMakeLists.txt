@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 3.16)
 #   cmake -B build && cmake --build build      -> <CLUST_BIN_DIR>/clust_gcc
 #
 # The old build was an Intel makefile only (icpx -O3 -inline-level=2, -static);
-# CLUST_INTEL=ON reproduces it. The GCC flags are new (-O3 -Wall).
+# CLUST_INTEL=ON reproduces it. The GCC flags are new (-O3 -Wall -Wextra).
 
 option(CLUST_USE_ENV_FLAGS "Honour CXXFLAGS/CPPFLAGS/LDFLAGS from the environment" OFF)
 if(NOT CLUST_USE_ENV_FLAGS)
@@ -27,6 +27,15 @@ endif()
 
 project(clust VERSION 1.0 LANGUAGES CXX)
 
+# CLUST_WERROR=ON turns every compiler warning into an error, chaconlib included (it is
+# fetched below, so it gets the flag too). The sources build without a warning under
+# gcc 13 with the flags of this file; off by default so a newer compiler that adds a
+# warning does not break the build. Verification builds should turn it on.
+option(CLUST_WERROR "Treat compiler warnings as errors" OFF)
+if(CLUST_WERROR)
+  add_compile_options(-Werror)
+endif()
+
 if(CLUST_INTEL AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Intel")
   message(FATAL_ERROR "CLUST_INTEL=ON but the C++ compiler is '${CMAKE_CXX_COMPILER}' "
                       "(id '${CMAKE_CXX_COMPILER_ID}'), not Intel.")
@@ -43,7 +52,7 @@ set(CLUST_BIN_DIR "${CMAKE_SOURCE_DIR}/bin" CACHE PATH "Directory receiving the 
 
 #   local checkout instead of the download:
 #   cmake -B build -DFETCHCONTENT_SOURCE_DIR_CHACONLIB=/path/to/chaconlib
-set(CLUST_CHACONLIB_TAG "539136d488f83b783d9142ee6c26ee6bcec636a8" CACHE STRING "chaconlib commit or tag to build against")
+set(CLUST_CHACONLIB_TAG "ef65f4cb42d8996ff93ac88614259bb863d631a6" CACHE STRING "chaconlib commit or tag to build against")
 include(FetchContent)
 FetchContent_Declare(chaconlib
   GIT_REPOSITORY https://github.com/chaconlab/chaconlib.git
@@ -57,7 +66,7 @@ if(CLUST_INTEL)
   target_link_options(clust PRIVATE -static)
   set(_name clust)
 else()
-  target_compile_options(clust PRIVATE -O3 -Wall -fmessage-length=0)
+  target_compile_options(clust PRIVATE -O3 -Wall -Wextra -fmessage-length=0)
   set(_name clust_gcc)
 endif()
 set_target_properties(clust PROPERTIES OUTPUT_NAME ${_name} RUNTIME_OUTPUT_DIRECTORY ${CLUST_BIN_DIR})

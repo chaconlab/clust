@@ -11,6 +11,7 @@
 #include <iostream>
 
 #include <cli/CmdLine.h>
+#include <libtools/include/checked_io.h>
 using namespace TCLAP;
 
 typedef struct
@@ -25,7 +26,7 @@ typedef struct
 #define swap(a,b,t) ((t)=(a),(a)=(b),(b)=(t))
 
 // Shows a triangular packed matrix (standard output)
-void show_matrix(float *matrix, int size, char *name=NULL);
+void show_matrix(float *matrix, int size, const char *name=NULL);
 // Reading a triangular packed matrix (into memory) from BINARY file. (Huge)
 // Allocates memory (if *p_matrix == NULL) and returns the matrix size (in "*p_size")
 void read_matrix(float **p_matrix, int *p_size, char *name);
@@ -320,6 +321,8 @@ void read_column(float **p_data, int size, int col, char *name)
 		else
 			*p_data = data;
 	}
+	else
+		data = *p_data;
 
 	strcpy(fmt,"%d");
 	for(int i=1; i<col-1; i++)
@@ -360,7 +363,7 @@ void read_matrix(float **p_matrix, int *p_size, char *name)
 		printf("Msg(read_matrix): I'm sorry, unable to open %s file\nForcing exit\n",name);
 		exit(1);
 	}
-	fread(p_size,sizeof(int),1,f_file); // getting size
+	chacon::read_exact(p_size,sizeof(int),1,f_file,"read_matrix"); // getting size
 	size = *p_size;
 
 	// allocating memory
@@ -374,17 +377,19 @@ void read_matrix(float **p_matrix, int *p_size, char *name)
 		else
 			*p_matrix = matrix;
 	}
+	else
+		matrix = *p_matrix;
 
 	for ( i = 0; i < size; i++ )
 		for ( j = i+1; j < size; j++ ) // diagonal excluded
 		{
-			fread(&matrix[i + j*(j+1)/2],sizeof(float),1,f_file);
+			chacon::read_exact(&matrix[i + j*(j+1)/2],sizeof(float),1,f_file,"read_matrix");
 		}
 	fclose(f_file);
 }
 
 // Shows a triangular packed matrix (standard output)
-void show_matrix(float *matrix, int size, char *name)
+void show_matrix(float *matrix, int size, const char *name)
 {
 	int i=0;
 	int j=0;
