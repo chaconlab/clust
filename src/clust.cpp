@@ -289,6 +289,13 @@ int main(int argc, char *argv[])
 	int icluster = write_clusters(opt.output, data, pdata, rmsd, size, nclust);
 
 	fprintf(stdout,"Clusters found: %d, using %f threshold and %d iterations.\n",icluster,rmsd_thr,iter_cont);
+
+	free(sim);
+	free(score);
+	free(rmsd);
+	free(data);
+	free(pdata);
+	return 0;
 }
 
 // #########################################################################
